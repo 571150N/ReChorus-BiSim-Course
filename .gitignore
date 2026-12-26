@@ -1,0 +1,16 @@
+.ipynb_checkpoints/
+*.xlsx
+.idea/
+__pycache__/
+.DS_Store
+*.pyc
+figure/
+doc/
+model/
+search.py
+
+# locally generated artifacts from the course reproduction
+results/models/
+results/raw/*.stderr.txt
+data/*/BaseReader.pkl
+log/*.txt

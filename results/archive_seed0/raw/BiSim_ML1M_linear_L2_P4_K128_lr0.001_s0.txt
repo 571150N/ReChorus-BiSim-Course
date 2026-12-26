@@ -1,0 +1,49 @@
+INFO:root:Namespace(model_name='BiSim')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 20:59:03 ---------------------------------------------
+INFO:root:
+===========================
+ Arguments       | Values  
+===========================
+ batch_size      | 256    
+ dataset         | ml-1m  
+ dropout         | 0      
+ early_stop      | 6      
+ emb_size        | 8      
+ epoch           | 6      
+ eval_batch_size | 256    
+ gpu             | 0      
+ l2              | 0      
+ lr              | 0.001  
+ mlp_hidden      | [64,32]
+ num_neg         | 1      
+ num_workers     | 0      
+ optimizer       | Adam   
+ random_seed     | 0      
+ sim_grad_clip   | 5.0    
+ sim_head        | linear 
+ sim_k           | 128    
+ sim_l           | 2      
+ sim_p           | 4      
+ test_all        | 0      
+ topk            | 5      
+===========================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data/ml-1m\BaseReader.pkl
+INFO:root:#params: 72492
+INFO:root:BiSim(
+  (linear_weight): Embedding(6041, 12)
+)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.6328 [180.7 s]    dev=(HR@5:0.3911,NDCG@5:0.2708) [0.1 s] *
+INFO:root:Epoch 2     loss=0.5482 [129.2 s]    dev=(HR@5:0.3924,NDCG@5:0.2708) [0.1 s] *
+INFO:root:Epoch 3     loss=0.4911 [142.1 s]    dev=(HR@5:0.3917,NDCG@5:0.2713) [0.1 s]
+INFO:root:Epoch 4     loss=0.4488 [149.5 s]    dev=(HR@5:0.3929,NDCG@5:0.2722) [0.0 s] *
+INFO:root:Epoch 5     loss=0.4161 [128.8 s]    dev=(HR@5:0.3944,NDCG@5:0.2725) [0.1 s] *
+INFO:root:Epoch 6     loss=0.3905 [143.1 s]    dev=(HR@5:0.3949,NDCG@5:0.2726) [0.1 s] *
+INFO:root:
+Best Iter(dev)=    6	 dev=(HR@5:0.3949,NDCG@5:0.2726) [873.8 s] 
+INFO:root:Load model from ../results/models/BiSim_ML1M_linear_L2_P4_K128_lr0.001_s0.pt
+INFO:root:
+Test After Training: (HR@5:0.3785,NDCG@5:0.2626)
+INFO:root:
+--------------------------------------------- END: 2026-12-26 21:14:19 ---------------------------------------------

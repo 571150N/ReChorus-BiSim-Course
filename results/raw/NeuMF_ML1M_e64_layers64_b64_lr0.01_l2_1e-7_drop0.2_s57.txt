@@ -1,0 +1,52 @@
+INFO:root:Namespace(model_name='NeuMF')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 22:54:44 ---------------------------------------------
+INFO:root:
+==========================
+ Arguments       | Values 
+==========================
+ batch_size      | 64    
+ dataset         | ml-1m 
+ dropout         | 0.2   
+ early_stop      | 6     
+ emb_size        | 64    
+ epoch           | 6     
+ eval_batch_size | 256   
+ gpu             | 0     
+ l2              | 1e-07 
+ layers          | [64]  
+ lr              | 0.01  
+ num_neg         | 1     
+ num_workers     | 0     
+ optimizer       | Adam  
+ random_seed     | 57    
+ test_all        | 0     
+ topk            | 5     
+==========================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data/ml-1m\BaseReader.pkl
+INFO:root:#params: 1256128
+INFO:root:NeuMF(
+  (mf_u_embeddings): Embedding(6041, 64)
+  (mf_i_embeddings): Embedding(3707, 64)
+  (mlp_u_embeddings): Embedding(6041, 64)
+  (mlp_i_embeddings): Embedding(3707, 64)
+  (mlp): ModuleList(
+    (0): Linear(in_features=128, out_features=64, bias=True)
+  )
+  (dropout_layer): Dropout(p=0.2, inplace=False)
+  (prediction): Linear(in_features=128, out_features=1, bias=False)
+)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.3191 [101.4 s]    dev=(HR@5:0.3657,NDCG@5:0.2426) [0.1 s] *
+INFO:root:Epoch 2     loss=0.2470 [100.8 s]    dev=(HR@5:0.4116,NDCG@5:0.2751) [0.1 s] *
+INFO:root:Epoch 3     loss=0.2236 [99.5 s]    dev=(HR@5:0.4429,NDCG@5:0.2992) [0.1 s] *
+INFO:root:Epoch 4     loss=0.2104 [102.6 s]    dev=(HR@5:0.4387,NDCG@5:0.2957) [0.1 s]
+INFO:root:Epoch 5     loss=0.2039 [95.0 s]    dev=(HR@5:0.4454,NDCG@5:0.2994) [0.1 s] *
+INFO:root:Epoch 6     loss=0.2001 [87.2 s]    dev=(HR@5:0.4535,NDCG@5:0.3069) [0.1 s] *
+INFO:root:
+Best Iter(dev)=    6	 dev=(HR@5:0.4535,NDCG@5:0.3069) [587.0 s] 
+INFO:root:Load model from ../results/models/NeuMF_ML1M_e64_layers64_b64_lr0.01_l2_1e-7_drop0.2_s57.pt
+INFO:root:
+Test After Training: (HR@5:0.4399,NDCG@5:0.2915)
+INFO:root:
+--------------------------------------------- END: 2026-12-26 23:04:32 ---------------------------------------------

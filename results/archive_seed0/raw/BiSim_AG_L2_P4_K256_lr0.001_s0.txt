@@ -1,0 +1,55 @@
+INFO:root:Namespace(model_name='BiSim')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 20:21:46 ---------------------------------------------
+INFO:root:
+========================================
+ Arguments       | Values               
+========================================
+ batch_size      | 256                 
+ dataset         | Grocery_and_Gourm...
+ dropout         | 0                   
+ early_stop      | 6                   
+ emb_size        | 8                   
+ epoch           | 6                   
+ eval_batch_size | 256                 
+ gpu             | 0                   
+ l2              | 0                   
+ lr              | 0.001               
+ mlp_hidden      | [64,32]             
+ num_neg         | 1                   
+ num_workers     | 0                   
+ optimizer       | Adam                
+ random_seed     | 0                   
+ sim_head        | mlp                 
+ sim_k           | 256                 
+ sim_l           | 2                   
+ sim_p           | 4                   
+ test_all        | 0                   
+ topk            | 5                   
+========================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data/Grocery_and_Gourmet_Food\BaseReader.pkl
+INFO:root:#params: 120913
+INFO:root:BiSim(
+  (user_embedding): Embedding(14682, 8)
+  (predictor): Sequential(
+    (0): Linear(in_features=20, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=32, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=32, out_features=1, bias=True)
+  )
+)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.1366 [7.6 s]    dev=(HR@5:0.3751,NDCG@5:0.2647) [0.2 s] *
+INFO:root:Epoch 2     loss=0.0055 [5.6 s]    dev=(HR@5:0.3687,NDCG@5:0.2603) [0.2 s]
+INFO:root:Epoch 3     loss=0.0015 [5.6 s]    dev=(HR@5:0.3661,NDCG@5:0.2592) [0.2 s]
+INFO:root:Epoch 4     loss=0.0009 [5.7 s]    dev=(HR@5:0.3683,NDCG@5:0.2614) [0.2 s]
+INFO:root:Epoch 5     loss=0.0006 [5.8 s]    dev=(HR@5:0.3690,NDCG@5:0.2621) [0.2 s]
+INFO:root:Epoch 6     loss=0.0007 [6.0 s]    dev=(HR@5:0.3680,NDCG@5:0.2619) [0.2 s]
+INFO:root:
+Best Iter(dev)=    1	 dev=(HR@5:0.3751,NDCG@5:0.2647) [37.3 s] 
+INFO:root:Load model from ../results/models/BiSim_AG_L2_P4_K256_lr0.001_s0.pt
+INFO:root:
+Test After Training: (HR@5:0.3208,NDCG@5:0.2160)
+INFO:root:
+--------------------------------------------- END: 2026-12-26 20:22:43 ---------------------------------------------

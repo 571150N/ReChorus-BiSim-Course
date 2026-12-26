@@ -1,0 +1,14 @@
+run,group,dataset,model,details
+BiSim_AG_L2_P3_K256_lr0.01_s0,main,AG,BiSim,BiSim MLP L2 P3 K256 lr.01
+BiSim_ML1M_linear_L2_P4_K128_lr0.001_s0,main,ML1M,BiSim,BiSim Ours-Lin L2 P4 K128 lr.001
+BPRMF_AG_e64_lr0.001_l2_1e-6_s0,main,AG,BPRMF,BPRMF emb64 (official AG config)
+NeuMF_AG_e64_layers64_lr0.0005_l2_1e-7_drop0.2_s0,main,AG,NeuMF,NeuMF emb64 layers[64] (official AG config)
+BPRMF_ML1M_e64_lr0.001_l2_1e-6_s0,main,ML1M,BPRMF,BPRMF emb64 (30-epoch cap)
+NeuMF_ML1M_e64_layers64_lr0.0005_l2_1e-7_drop0.2_s0,main,ML1M,NeuMF,NeuMF emb64 layers[64] (30-epoch cap)
+BiSim_AG_L1_P2_K256_lr0.001_s0,ablation,AG,BiSim,BiSim L1 P2 K256 MLP
+BiSim_AG_L2_P2_K256_lr0.001_s0,ablation,AG,BiSim,BiSim L2 P2 K256 MLP
+BiSim_AG_L2_P3_K256_lr0.001_s0,ablation,AG,BiSim,BiSim L2 P3 K256 MLP
+BiSim_AG_L2_P4_K256_lr0.001_s0,ablation,AG,BiSim,BiSim L2 P4 K256 MLP
+BiSim_AG_L2_P4_K128_lr0.001_s0,ablation,AG,BiSim,BiSim L2 P4 K128 MLP
+BiSim_AG_linear_L2_P3_K256_lr0.001_s0,ablation,AG,BiSim,BiSim L2 P3 K256 linear
+BiSim_AG_mlp_h16_L2_P3_K256_lr0.001_s0,ablation,AG,BiSim,BiSim L2 P3 K256 MLP width 16

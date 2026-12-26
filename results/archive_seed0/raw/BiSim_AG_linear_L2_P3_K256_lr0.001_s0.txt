@@ -1,0 +1,48 @@
+INFO:root:Namespace(model_name='BiSim')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 20:22:53 ---------------------------------------------
+INFO:root:
+========================================
+ Arguments       | Values               
+========================================
+ batch_size      | 256                 
+ dataset         | Grocery_and_Gourm...
+ dropout         | 0                   
+ early_stop      | 6                   
+ emb_size        | 8                   
+ epoch           | 6                   
+ eval_batch_size | 256                 
+ gpu             | 0                   
+ l2              | 0                   
+ lr              | 0.001               
+ mlp_hidden      | [16]                
+ num_neg         | 1                   
+ num_workers     | 0                   
+ optimizer       | Adam                
+ random_seed     | 0                   
+ sim_head        | linear              
+ sim_k           | 256                 
+ sim_l           | 2                   
+ sim_p           | 3                   
+ test_all        | 0                   
+ topk            | 5                   
+========================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data/Grocery_and_Gourmet_Food\BaseReader.pkl
+INFO:root:#params: 117456
+INFO:root:BiSim(
+  (linear_weight): Embedding(14682, 8)
+)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.6774 [6.0 s]    dev=(HR@5:0.3760,NDCG@5:0.2657) [0.1 s] *
+INFO:root:Epoch 2     loss=0.6440 [4.6 s]    dev=(HR@5:0.3772,NDCG@5:0.2669) [0.1 s] *
+INFO:root:Epoch 3     loss=0.6124 [4.5 s]    dev=(HR@5:0.3775,NDCG@5:0.2666) [0.1 s] *
+INFO:root:Epoch 4     loss=0.5827 [4.9 s]    dev=(HR@5:0.3773,NDCG@5:0.2665) [0.1 s]
+INFO:root:Epoch 5     loss=0.5551 [4.6 s]    dev=(HR@5:0.3772,NDCG@5:0.2664) [0.1 s]
+INFO:root:Epoch 6     loss=0.5292 [4.6 s]    dev=(HR@5:0.3770,NDCG@5:0.2664) [0.1 s]
+INFO:root:
+Best Iter(dev)=    3	 dev=(HR@5:0.3775,NDCG@5:0.2666) [29.7 s] 
+INFO:root:Load model from ../results/models/BiSim_AG_linear_h16_L2_P3_K256_lr0.001_s0.pt
+INFO:root:
+Test After Training: (HR@5:0.3220,NDCG@5:0.2169)
+INFO:root:
+--------------------------------------------- END: 2026-12-26 20:23:41 ---------------------------------------------

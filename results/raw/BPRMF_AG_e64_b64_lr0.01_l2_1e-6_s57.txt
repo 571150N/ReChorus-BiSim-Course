@@ -1,0 +1,74 @@
+INFO:root:Namespace(model_name='BPRMF')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 22:52:10 ---------------------------------------------
+INFO:root:
+========================================
+ Arguments       | Values               
+========================================
+ batch_size      | 64                  
+ dataset         | Grocery_and_Gourm...
+ dropout         | 0                   
+ early_stop      | 6                   
+ emb_size        | 64                  
+ epoch           | 6                   
+ eval_batch_size | 256                 
+ gpu             | 0                   
+ l2              | 1e-06               
+ lr              | 0.01                
+ num_neg         | 1                   
+ num_workers     | 0                   
+ optimizer       | Adam                
+ random_seed     | 57                  
+ test_all        | 0                   
+ topk            | 5                   
+========================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data/Grocery_and_Gourmet_Food\BaseReader.pkl
+INFO:root:#params: 1497344
+INFO:root:BPRMF(
+  (u_embeddings): Embedding(14682, 64)
+  (i_embeddings): Embedding(8714, 64)
+)
+INFO:root:Namespace(model_name='BPRMF')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 22:52:25 ---------------------------------------------
+INFO:root:
+========================================
+ Arguments       | Values               
+========================================
+ batch_size      | 64                  
+ dataset         | Grocery_and_Gourm...
+ dropout         | 0                   
+ early_stop      | 6                   
+ emb_size        | 64                  
+ epoch           | 6                   
+ eval_batch_size | 256                 
+ gpu             | 0                   
+ l2              | 1e-06               
+ lr              | 0.01                
+ num_neg         | 1                   
+ num_workers     | 0                   
+ optimizer       | Adam                
+ random_seed     | 57                  
+ test_all        | 0                   
+ topk            | 5                   
+========================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data/Grocery_and_Gourmet_Food\BaseReader.pkl
+INFO:root:#params: 1497344
+INFO:root:BPRMF(
+  (u_embeddings): Embedding(14682, 64)
+  (i_embeddings): Embedding(8714, 64)
+)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.6081 [9.0 s]    dev=(HR@5:0.2067,NDCG@5:0.1384) [0.1 s] *
+INFO:root:Epoch 2     loss=0.2522 [7.1 s]    dev=(HR@5:0.2353,NDCG@5:0.1611) [0.1 s] *
+INFO:root:Epoch 3     loss=0.1200 [6.9 s]    dev=(HR@5:0.2522,NDCG@5:0.1740) [0.1 s] *
+INFO:root:Epoch 4     loss=0.1009 [6.8 s]    dev=(HR@5:0.2582,NDCG@5:0.1796) [0.1 s] *
+INFO:root:Epoch 5     loss=0.1005 [6.9 s]    dev=(HR@5:0.2658,NDCG@5:0.1845) [0.1 s] *
+INFO:root:Epoch 6     loss=0.1006 [7.1 s]    dev=(HR@5:0.2744,NDCG@5:0.1931) [0.1 s] *
+INFO:root:
+Best Iter(dev)=    6	 dev=(HR@5:0.2744,NDCG@5:0.1931) [44.4 s] 
+INFO:root:Load model from ../results/models/BPRMF_AG_e64_b64_lr0.01_l2_1e-6_s57.pt
+INFO:root:
+Test After Training: (HR@5:0.2257,NDCG@5:0.1539)
+INFO:root:
+--------------------------------------------- END: 2026-12-26 22:53:10 ---------------------------------------------

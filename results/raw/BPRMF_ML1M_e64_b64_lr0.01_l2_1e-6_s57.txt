@@ -1,0 +1,44 @@
+INFO:root:Namespace(model_name='BPRMF')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 22:53:34 ---------------------------------------------
+INFO:root:
+==========================
+ Arguments       | Values 
+==========================
+ batch_size      | 64    
+ dataset         | ml-1m 
+ dropout         | 0     
+ early_stop      | 6     
+ emb_size        | 64    
+ epoch           | 6     
+ eval_batch_size | 256   
+ gpu             | 0     
+ l2              | 1e-06 
+ lr              | 0.01  
+ num_neg         | 1     
+ num_workers     | 0     
+ optimizer       | Adam  
+ random_seed     | 57    
+ test_all        | 0     
+ topk            | 5     
+==========================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data/ml-1m\BaseReader.pkl
+INFO:root:#params: 623872
+INFO:root:BPRMF(
+  (u_embeddings): Embedding(6041, 64)
+  (i_embeddings): Embedding(3707, 64)
+)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.4993 [69.6 s]    dev=(HR@5:0.3078,NDCG@5:0.1993) [0.0 s] *
+INFO:root:Epoch 2     loss=0.5018 [82.4 s]    dev=(HR@5:0.3207,NDCG@5:0.2118) [0.0 s] *
+INFO:root:Epoch 3     loss=0.5088 [82.5 s]    dev=(HR@5:0.3301,NDCG@5:0.2141) [0.0 s] *
+INFO:root:Epoch 4     loss=0.5091 [85.0 s]    dev=(HR@5:0.3268,NDCG@5:0.2163) [0.0 s]
+INFO:root:Epoch 5     loss=0.5053 [83.2 s]    dev=(HR@5:0.3349,NDCG@5:0.2190) [0.1 s] *
+INFO:root:Epoch 6     loss=0.5035 [88.5 s]    dev=(HR@5:0.3300,NDCG@5:0.2183) [0.0 s]
+INFO:root:
+Best Iter(dev)=    5	 dev=(HR@5:0.3349,NDCG@5:0.2190) [491.5 s] 
+INFO:root:Load model from ../results/models/BPRMF_ML1M_e64_b64_lr0.01_l2_1e-6_s57.pt
+INFO:root:
+Test After Training: (HR@5:0.3174,NDCG@5:0.2057)
+INFO:root:
+--------------------------------------------- END: 2026-12-26 23:01:46 ---------------------------------------------

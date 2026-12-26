@@ -1,0 +1,56 @@
+INFO:root:Namespace(model_name='BiSim')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-26 22:51:01 ---------------------------------------------
+INFO:root:
+===========================
+ Arguments       | Values  
+===========================
+ batch_size      | 64     
+ dataset         | ml-1m  
+ dropout         | 0      
+ early_stop      | 6      
+ emb_size        | 8      
+ epoch           | 6      
+ eval_batch_size | 256    
+ gpu             | 0      
+ l2              | 0      
+ lr              | 0.01   
+ mlp_hidden      | [64,32]
+ num_neg         | 1      
+ num_workers     | 0      
+ optimizer       | Adam   
+ random_seed     | 57     
+ sim_grad_clip   | 0.0    
+ sim_head        | mlp    
+ sim_k           | 128    
+ sim_l           | 2      
+ sim_p           | 4      
+ test_all        | 0      
+ topk            | 5      
+===========================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data/ml-1m\BaseReader.pkl
+INFO:root:#params: 51785
+INFO:root:BiSim(
+  (user_embedding): Embedding(6041, 8)
+  (predictor): Sequential(
+    (0): Linear(in_features=20, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=32, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=32, out_features=1, bias=True)
+  )
+)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.1279 [189.6 s]    dev=(HR@5:0.4478,NDCG@5:0.3049) [0.1 s] *
+INFO:root:Epoch 2     loss=0.1116 [283.4 s]    dev=(HR@5:0.4652,NDCG@5:0.3159) [0.1 s] *
+INFO:root:Epoch 3     loss=0.1083 [277.0 s]    dev=(HR@5:0.4555,NDCG@5:0.3088) [0.1 s]
+INFO:root:Epoch 4     loss=0.1041 [204.2 s]    dev=(HR@5:0.4664,NDCG@5:0.3152) [0.0 s] *
+INFO:root:Epoch 5     loss=0.1025 [192.2 s]    dev=(HR@5:0.4570,NDCG@5:0.3073) [0.0 s]
+INFO:root:Epoch 6     loss=0.1017 [183.3 s]    dev=(HR@5:0.4717,NDCG@5:0.3203) [0.0 s] *
+INFO:root:
+Best Iter(dev)=    6	 dev=(HR@5:0.4717,NDCG@5:0.3203) [1330.0 s] 
+INFO:root:Load model from ../results/models/BiSim_ML1M_MLP_L2_P4_K128_b64_lr0.01_s57.pt
+INFO:root:
+Test After Training: (HR@5:0.4404,NDCG@5:0.2943)
+INFO:root:
+--------------------------------------------- END: 2026-12-26 23:13:29 ---------------------------------------------
